@@ -1,0 +1,12 @@
+{
+  "region": "ap-south-1",
+  "account_id": "974263621635",
+  "bucket": "wildlife-explorer-images-974263621635",
+  "topic_arn": "arn:aws:sns:ap-south-1:974263621635:WildlifeAlerts",
+  "queue_url": "https://sqs.ap-south-1.amazonaws.com/974263621635/WildlifeResultsQueue",
+  "queue_arn": "arn:aws:sqs:ap-south-1:974263621635:WildlifeResultsQueue",
+  "lambda_arn": "arn:aws:lambda:ap-south-1:974263621635:function:WildlifeAnimalDetector",
+  "instance_id": "i-06393fc0d11ffd5ed",
+  "public_ip": "65.1.168.83",
+  "dashboard_url": "https://ap-south-1.console.aws.amazon.com/cloudwatch/home?region=ap-south-1#dashboards:name=WildlifeExplorerDashboard"
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wildlife Explorer &mdash; Field Station Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="header">
+  <div class="header__brand">
+    <span class="header__mark">&#9679;</span>
+    <div>
+      <h1 class="header__title">Wildlife Explorer</h1>
+      <p class="header__subtitle">Field Station Log &mdash; ap-south-1</p>
+    </div>
+  </div>
+  <div class="header__status" id="stationStatus">
+    <span class="status-dot"></span>
+    <span class="status-text">Station Active</span>
+  </div>
+</header>
+
+<main class="layout">
+
+  <section class="viewfinder-panel">
+    <div class="viewfinder">
+      <span class="bracket bracket--tl"></span>
+      <span class="bracket bracket--tr"></span>
+      <span class="bracket bracket--bl"></span>
+      <span class="bracket bracket--br"></span>
+      <video id="cameraFeed" autoplay playsinline muted></video>
+      <canvas id="captureCanvas" hidden></canvas>
+      <div class="viewfinder__hint" id="cameraHint">Press start to open the camera</div>
+    </div>
+
+    <div class="controls">
+      <button id="startCameraBtn" class="btn btn--secondary">Open Camera</button>
+      <button id="captureBtn" class="btn btn--primary" disabled>
+        <span class="shutter-dot"></span> Capture Specimen
+      </button>
+    </div>
+
+    <div class="controls controls--upload">
+      <span class="controls__divider">or</span>
+      <label for="uploadInput" class="btn btn--secondary">
+        Upload Photo
+      </label>
+      <input type="file" id="uploadInput" accept="image/*" hidden>
+    </div>
+
+    <p class="capture-status" id="captureStatus"></p>
+  </section>
+
+  <aside class="field-log">
+    <h2 class="field-log__title">Top 5 &mdash; Field Log</h2>
+    <ol class="leaderboard" id="leaderboardList">
+      <li class="leaderboard__empty">No sightings logged yet.</li>
+    </ol>
+
+    <div class="tally-block">
+      <div class="tally">
+        <span class="tally__label">Images logged</span>
+        <span class="tally__value" id="statImages">0</span>
+      </div>
+      <div class="tally">
+        <span class="tally__label">Animals counted</span>
+        <span class="tally__value" id="statAnimals">0</span>
+      </div>
+    </div>
+  </aside>
+
+</main>
+
+<section class="sightings">
+  <h2 class="sightings__title">Recent Sightings</h2>
+  <div class="sightings__track" id="sightingsTrack">
+    <p class="sightings__empty" id="sightingsEmpty">Captured specimens will appear here.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <p>S3 &rarr; Lambda &rarr; Rekognition &rarr; DynamoDB &rarr; SQS &mdash; live in <strong>ap-south-1</strong></p>
+</footer>
+
+<script src="{{ url_for('static', filename='js/camera.js') }}"></script>
+</body>
+</html>
